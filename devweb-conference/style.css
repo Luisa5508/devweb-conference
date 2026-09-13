@@ -1,0 +1,370 @@
+/* =============================================================
+   DevWeb Conference 2026 — folha de estilos
+   Conceito: a página como um "arquivo aberto no editor". O topo e o
+   rodapé imitam a moldura de uma janela de código/terminal; os
+   títulos de seção levam o prefixo de comentário "//", como no
+   código-fonte; a tabela de programação lê como uma saída de
+   terminal. Tudo ancorado no assunto: HTML, interfaces, o ofício
+   de quem constrói para a Web.
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+    /* Cor */
+    --ink: #141922;          /* fundo da janela/terminal (topo e rodapé) */
+    --ink-soft: #1f2733;     /* bordas e barra de abas sobre o ink */
+    --paper: #ece7db;        /* fundo do conteúdo, papel envelhecido */
+    --paper-line: #d9d2c1;   /* traço fino sobre o papel */
+    --text: #201c14;         /* texto principal sobre o papel */
+    --text-soft: #5b5647;    /* texto secundário */
+    --text-on-ink: #eee9dd;  /* texto claro sobre o ink */
+    --accent-string: #b9762c;  /* âmbar — como literais de string no editor */
+    --accent-comment: #4f7d63; /* verde musgo — como comentários no editor */
+    --accent-tag: #a8432f;    /* terracota — como tags HTML no editor */
+    --focus: #2f6f8f;         /* azul — anel de foco, alto contraste */
+
+    /* Tipografia */
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Layout */
+    --measure: 68ch;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ---------- Reset básico ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a {
+    color: var(--accent-tag);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+}
+
+a:hover { color: var(--accent-string); }
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---------- Cabeçalho: barra de janela de código ---------- */
+header#topo {
+    background: var(--ink);
+    color: var(--text-on-ink);
+    padding: 0.9rem var(--gutter) 3rem;
+    position: relative;
+}
+
+/* três "semáforos" de janela, decorativos */
+header#topo::before {
+    content: "";
+    display: block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--accent-tag);
+    box-shadow:
+        1.1rem 0 0 var(--accent-string),
+        2.2rem 0 0 var(--accent-comment);
+    margin-bottom: 1.75rem;
+}
+
+header#topo h1 {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4vw, 2.9rem);
+    letter-spacing: -0.01em;
+    margin: 0 0 0.9rem;
+    max-width: 18ch;
+}
+
+header#topo p {
+    margin: 0;
+    max-width: 46ch;
+    color: #c9c2b0;
+    font-size: 1.05rem;
+}
+
+/* ---------- Navegação: abas do editor ---------- */
+nav {
+    background: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0 calc(var(--gutter) - 0.25rem);
+    border-bottom: 1px solid #303b4a;
+}
+
+nav a {
+    color: #a9b2c0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 0.85rem 0.75rem;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--text-on-ink);
+    border-bottom-color: var(--accent-string);
+}
+
+/* ---------- Conteúdo principal ---------- */
+main {
+    padding: 3.5rem var(--gutter) 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+}
+
+section { max-width: 54rem; }
+
+section h2 {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--accent-comment);
+    margin: 0 0 1.5rem;
+}
+
+/* título de seção com cara de comentário de código */
+section h2::before {
+    content: "// ";
+    color: var(--text-soft);
+}
+
+section h3 {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin: 0 0 0.5rem;
+}
+
+section p {
+    max-width: var(--measure);
+    color: var(--text-soft);
+    margin: 0 0 1rem;
+}
+
+section p strong { color: var(--text); font-weight: 600; }
+
+/* ---------- Seção "Sobre": imagem em moldura de captura de tela ---------- */
+#sobre img {
+    margin-top: 1.75rem;
+    height: 300px;
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--paper-line);
+}
+
+/* ---------- Palestras: cartões discretos, sem sombra genérica ---------- */
+#palestras article {
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--paper-line);
+}
+
+#palestras article:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+/* ---------- Programação: tabela com cara de saída de terminal ---------- */
+#programacao {
+    max-width: 100%;
+}
+
+.tabela-scroll,
+#programacao table {
+    width: 100%;
+}
+
+#programacao table {
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    background: var(--ink);
+    color: var(--text-on-ink);
+    max-width: 54rem;
+}
+
+#programacao caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--font-sans);
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+#programacao thead th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--accent-string);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #303b4a;
+}
+
+#programacao tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #232c39;
+}
+
+#programacao tbody tr:last-child td { border-bottom: none; }
+
+#programacao tbody tr:hover { background: var(--ink-soft); }
+
+#programacao tbody td:first-child {
+    color: var(--accent-comment);
+    white-space: nowrap;
+}
+
+/* ---------- Inscrição: formulário como bloco de código comentado ---------- */
+#inscricao form {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-width: 32rem;
+}
+
+fieldset {
+    border: 1px dashed #b6ad95;
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin: 0;
+}
+
+legend {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent-comment);
+    padding: 0 0.4rem;
+}
+
+legend::before { content: "// "; color: var(--text-soft); }
+
+fieldset p { margin: 0 0 1.1rem; }
+fieldset p:last-child { margin-bottom: 0; }
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text);
+    background: #fbfaf5;
+    border: 1px solid var(--paper-line);
+    border-radius: 3px;
+    padding: 0.6rem 0.7rem;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+    border-color: var(--focus);
+}
+
+/* checkbox alinhado com o rótulo, sem afetar o padrão de foco */
+#inscricao fieldset p:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+#inscricao fieldset p:has(input[type="checkbox"]) label {
+    margin: 0;
+}
+
+input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.15rem;
+    accent-color: var(--accent-tag);
+}
+
+button[type="submit"] {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--text-on-ink);
+    background: var(--accent-tag);
+    border: none;
+    border-radius: 3px;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover { background: var(--accent-string); }
+
+/* ---------- Rodapé ---------- */
+footer {
+    background: var(--ink);
+    color: #9a927e;
+    text-align: center;
+    padding: 2.5rem var(--gutter);
+    margin-top: 4rem;
+}
+
+footer p { margin: 0 0 0.4rem; }
+
+footer p:first-child {
+    font-family: var(--font-mono);
+    color: var(--text-on-ink);
+    font-size: 1rem;
+}
+
+footer a {
+    color: var(--text-on-ink);
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px) {
+    header#topo { padding: 0.9rem 1.25rem 2.25rem; }
+    nav { padding: 0 1rem; }
+    main { padding: 2.5rem 1.25rem 1rem; gap: 3rem; }
+    #sobre img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    #programacao table { font-size: 0.85rem; }
+    #programacao thead th,
+    #programacao tbody td { padding: 0.6rem 0.7rem; }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
